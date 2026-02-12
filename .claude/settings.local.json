@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx next build:*)",
+      "Bash(timeout 15 npx next:*)",
+      "Bash(findstr:*)",
+      "WebFetch(domain:motion.dev)",
+      "Bash(ls:*)",
+      "Bash(npm uninstall:*)",
+      "WebFetch(domain:magicui.design)",
+      "WebFetch(domain:ui.aceternity.com)",
+      "WebFetch(domain:daltonwalsh.com)",
+      "WebFetch(domain:andrewwalpole.com)",
+      "WebFetch(domain:ibelick.com)",
+      "Bash(curl:*)",
+      "Bash(python:*)",
+      "WebFetch(domain:gist.github.com)",
+      "Bash(del \"c:\\\\Users\\\\User\\\\Desktop\\\\Portfolio\\\\temp_tree.json\")",
+      "Bash(cmd /c \"del c:\\\\Users\\\\User\\\\Desktop\\\\Portfolio\\\\temp_tree.json\")",
+      "Bash(where:*)",
+      "Bash(npx vercel:*)"
+    ]
+  }
+}

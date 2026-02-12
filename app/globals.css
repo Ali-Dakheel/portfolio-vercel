@@ -1,0 +1,317 @@
+@import "tailwindcss";
+
+/* ============================================
+   DESIGN SYSTEM — "Obsidian Editorial"
+   ============================================ */
+
+:root {
+  /* Base */
+  --color-bg:          #0a0a0b;
+  --color-bg-raised:   #111113;
+  --color-bg-inset:    #08080a;
+
+  /* Text */
+  --color-text:        #e8e6e3;
+  --color-text-secondary: #8a8a8d;
+  --color-text-muted:  #4a4a4d;
+
+  /* Accent */
+  --color-accent:      #c8ff00;
+  --color-accent-dim:  rgba(200, 255, 0, 0.12);
+  --color-accent-glow: rgba(200, 255, 0, 0.25);
+
+  /* Borders */
+  --color-border:      #1e1e22;
+  --color-border-hover:#2e2e33;
+
+  /* Category colors */
+  --color-cat-ai:      #c8ff00;
+  --color-cat-enterprise: #00d4ff;
+  --color-cat-gov:     #ff6b35;
+  --color-cat-mobile:  #a855f7;
+  --color-cat-ecom:    #f59e0b;
+
+  /* Typography scale */
+  --text-hero:    clamp(4rem, 11vw, 9rem);
+  --text-section: clamp(2.5rem, 6vw, 5rem);
+  --text-h3:      clamp(1.25rem, 2.5vw, 1.75rem);
+  --text-body:    clamp(0.95rem, 1.1vw, 1.0625rem);
+  --text-small:   clamp(0.75rem, 0.9vw, 0.8125rem);
+  --text-xs:      0.6875rem;
+
+  /* Spacing */
+  --section-py: clamp(5rem, 10vh, 8rem);
+  --section-px: clamp(1.25rem, 4vw, 3rem);
+  --content-max: 72rem;
+
+  /* Transitions */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body), sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+/* ============================================
+   KEYFRAME ANIMATIONS
+   ============================================ */
+
+@keyframes draw-line {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes grain-shift {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-1%, -1%); }
+  20% { transform: translate(1%, 0%); }
+  30% { transform: translate(0%, 1%); }
+  40% { transform: translate(-1%, 0%); }
+  50% { transform: translate(1%, -1%); }
+  60% { transform: translate(0%, 1%); }
+  70% { transform: translate(-1%, -1%); }
+  80% { transform: translate(1%, 0%); }
+  90% { transform: translate(0%, -1%); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* ============================================
+   AMBIENT BACKGROUND
+   ============================================ */
+
+/* Aurora flow — Aceternity-style northern lights streaks */
+.aurora-flow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.aurora-flow::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background:
+    repeating-linear-gradient(
+      100deg,
+      rgba(200, 255, 0, 0.04) 0%,
+      rgba(200, 255, 0, 0.015) 7%,
+      transparent 10%,
+      transparent 12%,
+      rgba(200, 255, 0, 0.02) 16%
+    ),
+    repeating-linear-gradient(
+      100deg,
+      var(--color-bg) 0%,
+      var(--color-bg) 7%,
+      transparent 10%,
+      transparent 12%,
+      var(--color-bg) 16%
+    );
+  background-size: 300% 200%;
+  filter: blur(16px);
+  opacity: 0.6;
+  animation: aurora-flow-shift 60s linear infinite;
+}
+
+.aurora-flow::after {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background:
+    repeating-linear-gradient(
+      80deg,
+      rgba(0, 212, 255, 0.025) 0%,
+      rgba(0, 212, 255, 0.01) 7%,
+      transparent 10%,
+      transparent 12%,
+      rgba(168, 85, 247, 0.015) 16%
+    ),
+    repeating-linear-gradient(
+      80deg,
+      var(--color-bg) 0%,
+      var(--color-bg) 7%,
+      transparent 10%,
+      transparent 12%,
+      var(--color-bg) 16%
+    );
+  background-size: 250% 200%;
+  filter: blur(16px);
+  opacity: 0.4;
+  animation: aurora-flow-shift 75s linear infinite reverse;
+}
+
+@keyframes aurora-flow-shift {
+  from { background-position: 50% 50%, 50% 50%; }
+  to   { background-position: 350% 50%, 350% 50%; }
+}
+
+/* Mesh gradient — breathing colored light blobs */
+.mesh-gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(at 30% 20%, rgba(200, 255, 0, 0.07) 0px, transparent 50%),
+    radial-gradient(at 80% 10%, rgba(0, 212, 255, 0.04) 0px, transparent 50%),
+    radial-gradient(at 10% 60%, rgba(168, 85, 247, 0.035) 0px, transparent 50%),
+    radial-gradient(at 75% 70%, rgba(200, 255, 0, 0.025) 0px, transparent 50%);
+  filter: blur(80px) saturate(130%);
+  animation: mesh-breathe 30s ease-in-out infinite alternate;
+}
+
+@keyframes mesh-breathe {
+  0%   { transform: scale(1) translate(0, 0); opacity: 0.6; }
+  50%  { transform: scale(1.03) translate(1%, -1%); opacity: 0.75; }
+  100% { transform: scale(0.98) translate(-1%, 1%); opacity: 0.65; }
+}
+
+/* Dot grid — structural texture with radial vignette */
+.dot-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle at center,
+    var(--color-border) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+  opacity: 0.25;
+  mask-image: radial-gradient(
+    ellipse 70% 50% at 50% 40%,
+    black 20%,
+    transparent 70%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 70% 50% at 50% 40%,
+    black 20%,
+    transparent 70%
+  );
+}
+
+/* Interactive dot grid — glows near cursor */
+.dot-grid-glow {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle at center,
+    rgba(200, 255, 0, 0.25) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+  mask-image: radial-gradient(
+    350px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    black,
+    transparent
+  );
+  -webkit-mask-image: radial-gradient(
+    350px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    black,
+    transparent
+  );
+}
+
+/* Mouse spotlight — soft ambient glow following cursor */
+.spotlight-cursor {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    700px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(200, 255, 0, 0.04),
+    transparent 40%
+  );
+}
+
+/* ============================================
+   BORDER BEAM
+   ============================================ */
+
+@keyframes border-beam-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.animate-border-beam-spin {
+  animation: border-beam-spin linear infinite;
+}
+
+/* ============================================
+   MARQUEE
+   ============================================ */
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee-scroll var(--marquee-speed, 40s) linear infinite;
+}
+
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-flow::before,
+  .aurora-flow::after,
+  .mesh-gradient,
+  .animate-marquee,
+  .animate-border-beam-spin {
+    animation: none !important;
+  }
+  .spotlight-cursor,
+  .dot-grid-glow {
+    display: none;
+  }
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-hover);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
